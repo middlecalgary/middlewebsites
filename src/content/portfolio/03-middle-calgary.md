@@ -7,5 +7,5 @@ summary: "My own local business: a site for photo and slide scanning in Calgary,
 services: []
 featured: true
 draft: false
-order: 2
+order: 3
 ---

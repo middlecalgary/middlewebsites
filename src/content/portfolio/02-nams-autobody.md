@@ -7,5 +7,5 @@ summary: "A website for a Calgary auto body and collision repair shop, with thei
 services: []
 featured: true
 draft: false
-order: 1
+order: 2
 ---
