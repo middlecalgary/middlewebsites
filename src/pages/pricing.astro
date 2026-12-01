@@ -10,7 +10,16 @@ import page from '../content/pages/pricing.json';
   <PageHero eyebrow={page.eyebrow} heading={page.heading} lead={page.lead} />
 
   <section class="section section-white section-plans">
-    <div class="wrap"><Plans /></div>
+    <div class="wrap">
+      <Plans />
+      <aside class="promise">
+        <span class="promise-icon" aria-hidden="true"></span>
+        <div>
+          <h2>{page.promise.heading}</h2>
+          <p>{page.promise.text}</p>
+        </div>
+      </aside>
+    </div>
   </section>
 
   <section class="section section-cream" id="faq">

@@ -36,8 +36,8 @@ const faq = defineCollection({
   schema: z.object({ question: z.string(), order: z.number().default(0) }),
 });
 
-const projects = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+const portfolio = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/portfolio' }),
   schema: z.object({
     title: z.string(),
     category: z.string().optional(),
@@ -51,4 +51,4 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { services, steps, plans, faq, projects };
+export const collections = { services, steps, plans, faq, portfolio };

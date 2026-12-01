@@ -1,12 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import PortfolioCard from '../components/PortfolioCard.astro';
 import CtaBand from '../components/CtaBand.astro';
-import page from '../content/pages/projects.json';
-import { getProjects } from '../lib/content';
+import page from '../content/pages/portfolio.json';
+import { getPortfolio } from '../lib/content';
 
-const projects = await getProjects();
+const projects = await getPortfolio();
 ---
 <Base title={page.seoTitle} description={page.seoDescription}>
   <PageHero eyebrow={page.eyebrow} heading={page.heading} lead={projects.length ? page.lead : undefined} />
@@ -15,7 +15,7 @@ const projects = await getProjects();
     <div class="wrap">
       {projects.length > 0 ? (
         <div class="projects">
-          {projects.map((p) => <ProjectCard project={p} visitLabel={page.visitLabel} />)}
+          {projects.map((p) => <PortfolioCard project={p} />)}
         </div>
       ) : (
         <div class="empty">

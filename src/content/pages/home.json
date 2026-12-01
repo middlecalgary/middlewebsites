@@ -10,7 +10,8 @@
     "points": [
       "Built phone-first",
       "Hosting handled",
-      "A real person, local"
+      "A real person, local",
+      "Pay only when you love how it looks"
     ],
     "chips": [
       "Found on Google",
@@ -28,9 +29,9 @@
     "heading": "Three steps, no jargon."
   },
   "work": {
-    "eyebrow": "Recent work",
-    "heading": "A site I've built",
-    "linkLabel": "See all projects"
+    "eyebrow": "Portfolio",
+    "heading": "Recent work",
+    "linkLabel": "See the full portfolio"
   },
   "facts": [
     {

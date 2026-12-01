@@ -1,10 +1,11 @@
 ---
-const { project, visitLabel = 'Visit site' } = Astro.props;
+const { project } = Astro.props;
 const p = project.data;
+const host = p.url ? new URL(p.url).hostname.replace(/^www\./, '') : '';
 ---
 <article class="project">
   <div class="shot">
-    {p.draft && <span class="badge-example">Example</span>}
+    {p.draft && <span class="badge-example">Hidden draft</span>}
     {p.image ? (
       <img src={p.image} alt={`Screenshot of ${p.title}`} loading="lazy" />
     ) : (
@@ -22,6 +23,6 @@ const p = project.data;
     <h3>{p.title}</h3>
     <p>{p.summary}</p>
     {p.services.length > 0 && <ul class="tags">{p.services.map((s: string) => <li>{s}</li>)}</ul>}
-    {p.url && <a class="more" href={p.url} target="_blank" rel="noopener">{visitLabel} ↗</a>}
+    {p.url && <a class="more" href={p.url} target="_blank" rel="noopener">Visit {host} ↗</a>}
   </div>
 </article>

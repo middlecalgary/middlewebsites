@@ -16,7 +16,7 @@ Edit in Pages CMS ──commit──▶ GitHub ──auto build──▶ Cloudfl
 | `/services/` | The three services in full, with "How it works" at the bottom |
 | `/pricing/` | Setup and monthly prices, what's included, FAQ |
 | `/about/` | You, Calgary, and how you work with clients |
-| `/projects/` | Websites you've built (friendly empty state until you add one) |
+| `/portfolio/` | Websites you've built (friendly empty state if there are none) |
 | `/contact/` | Quote form (business type, current website, what they need), email fallback, service area |
 | `/thank-you/` | Shown after the form is sent. Not indexed, not in the sitemap. |
 
@@ -35,18 +35,18 @@ All of this is editable in Pages CMS, so day-to-day changes don't need code.
 | What | File(s) |
 | --- | --- |
 | Business name, email, form service, analytics, quote band | `src/content/site.json` |
-| Text on each page | `src/content/pages/*.json` (home, services, pricing, projects, contact, thank-you) and `src/content/about.md` |
+| Text on each page | `src/content/pages/*.json` (home, services, pricing, portfolio, contact, thank-you) and `src/content/about.md` |
 | Services (short + full text, checklist) | `src/content/services/*.md` |
 | "How it works" steps | `src/content/steps/*.md` |
 | Pricing cards | `src/content/plans/*.md` |
 | Pricing FAQ | `src/content/faq/*.md` |
-| Projects | `src/content/projects/*.md` (screenshots go in `public/images/projects/`) |
+| Portfolio | `src/content/portfolio/*.md` (screenshots go in `public/images/portfolio/`) |
 | Logos & images | `public/images/` |
 | Colours, fonts, layout | `src/styles/global.css` (colours are variables at the top) |
 | Pages CMS editor setup | `.pages.yml` |
 
-### Adding a project
-In Pages CMS → *Projects* → New. Add a name, a screenshot, a short summary and the site's address. Tick **Feature on the homepage** to show it on the home page. The included `example-project` is marked **Draft**, so it stays hidden on the live site. Delete it once you have a real one.
+### Adding a portfolio item
+In Pages CMS → *Portfolio* → New. Add the site's name, a screenshot (about 1200 x 750), a short summary and the site's address. Tick **Show on the home page** to feature it on the home page (the first two are used). Tick **Hidden** to keep it off the live site until it's ready.
 
 ## Deploy (one-time setup)
 

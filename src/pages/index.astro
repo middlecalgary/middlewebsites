@@ -3,14 +3,13 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Steps from '../components/Steps.astro';
 import CtaBand from '../components/CtaBand.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import PortfolioCard from '../components/PortfolioCard.astro';
 import page from '../content/pages/home.json';
-import projectsPage from '../content/pages/projects.json';
-import { getSorted, getProjects, anchorOf } from '../lib/content';
+import { getSorted, getPortfolio, anchorOf } from '../lib/content';
 
 const services = await getSorted('services');
-const projects = await getProjects();
-const featured = projects.find((p) => p.data.featured);
+const portfolio = await getPortfolio();
+const featured = portfolio.filter((p) => p.data.featured).slice(0, 2);
 ---
 <Base title={page.seoTitle} description={page.seoDescription}>
   <Hero />
@@ -37,15 +36,15 @@ const featured = projects.find((p) => p.data.featured);
 
   <Steps eyebrow={page.steps.eyebrow} heading={page.steps.heading} compact />
 
-  {featured && (
+  {featured.length > 0 && (
     <section class="section section-cream" id="work">
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">{page.work.eyebrow}</p>
           <h2>{page.work.heading}</h2>
         </div>
-        <div class="featured"><ProjectCard project={featured} visitLabel={projectsPage.visitLabel} /></div>
-        <p class="section-link"><a class="btn btn-outline" href="/projects/">{page.work.linkLabel}</a></p>
+        <div class="featured">{featured.map((p) => <PortfolioCard project={p} />)}</div>
+        <p class="section-link"><a class="btn btn-outline" href="/portfolio/">{page.work.linkLabel}</a></p>
       </div>
     </section>
   )}

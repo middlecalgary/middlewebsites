@@ -8,8 +8,8 @@ export async function getSorted(name: 'services' | 'steps' | 'plans' | 'faq') {
   return Promise.all(items.map(async (i: any) => ({ ...i, Content: (await render(i)).Content })));
 }
 
-export async function getProjects() {
-  const all = await getCollection('projects');
+export async function getPortfolio() {
+  const all = await getCollection('portfolio');
   return all
     .filter((p) => showDrafts || !p.data.draft)
     .sort((a, b) => a.data.order - b.data.order);

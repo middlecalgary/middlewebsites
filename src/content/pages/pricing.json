@@ -7,5 +7,9 @@
   "faq": {
     "eyebrow": "Questions",
     "heading": "Good to know"
+  },
+  "promise": {
+    "heading": "You don't pay until you're happy with how it looks.",
+    "text": "You see a real, working draft of your site first. If you're not satisfied with how it looks, you don't pay."
   }
 }

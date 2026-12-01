@@ -74,7 +74,7 @@ content:
           - { name: eyebrow, label: Small label, type: string }
           - { name: heading, label: Heading, type: string }
       - name: work
-        label: Featured project (only shows once you have one)
+        label: Portfolio preview (shows items marked for the home page)
         type: object
         fields:
           - { name: eyebrow, label: Small label, type: string }
@@ -109,6 +109,12 @@ content:
       - { name: eyebrow, label: Small label, type: string }
       - { name: heading, label: Heading, type: string }
       - { name: lead, label: Intro, type: text }
+      - name: promise
+        label: "Promise box (under the prices)"
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: text, label: Text, type: text }
       - name: faq
         label: FAQ heading
         type: object
@@ -140,19 +146,18 @@ content:
       - { name: localHeading, label: Calgary section heading, type: string }
       - { name: localText, label: Calgary section text, type: text }
 
-  - name: projects-page
-    label: "Page: Projects"
+  - name: portfolio-page
+    label: "Page: Portfolio"
     type: file
-    path: src/content/pages/projects.json
+    path: src/content/pages/portfolio.json
     fields:
       - { name: seoTitle, label: Google title, type: string }
       - { name: seoDescription, label: Google description, type: text }
       - { name: eyebrow, label: Small label, type: string }
       - { name: heading, label: Heading, type: string }
-      - { name: lead, label: "Intro (shown when there are projects)", type: text }
-      - { name: emptyHeading, label: "Heading when there are no projects yet", type: string }
-      - { name: emptyText, label: "Text when there are no projects yet", type: text }
-      - { name: visitLabel, label: "Link text on each project", type: string }
+      - { name: lead, label: "Intro (shown when there are portfolio items)", type: text }
+      - { name: emptyHeading, label: "Heading when the portfolio is empty", type: string }
+      - { name: emptyText, label: "Text when the portfolio is empty", type: text }
 
   - name: contact-page
     label: "Page: Contact / Get a quote"
@@ -183,10 +188,10 @@ content:
       - { name: nextSteps, label: What happens next, type: string, list: true }
 
   # ============================================================ Collections
-  - name: projects
-    label: Projects (websites I've built)
+  - name: portfolio
+    label: Portfolio (websites I've built)
     type: collection
-    path: src/content/projects
+    path: src/content/portfolio
     filename: "{primary}.md"
     view:
       fields: [title, category, featured, draft]
@@ -194,14 +199,14 @@ content:
       sort: [order]
       default: { sort: order, order: asc }
     fields:
-      - { name: title, label: Project name, type: string }
+      - { name: title, label: Site name, type: string }
       - { name: category, label: Kind of business, type: string, description: "e.g. Plumbing company, Café" }
-      - { name: url, label: Website address, type: string, description: "e.g. https://example.com (leave empty if not public)" }
-      - { name: image, label: Screenshot, type: image, description: "A screenshot of the finished site, about 1600 x 1000." }
+      - { name: url, label: Website address, type: string, description: "e.g. https://example.com. Shown as a link on the card." }
+      - { name: image, label: Screenshot, type: image, description: "A screenshot of the top of the finished site, about 1200 x 750 (16:10). If empty, a placeholder picture is shown." }
       - { name: summary, label: What you built, type: text }
       - { name: services, label: Services provided, type: string, list: true }
-      - { name: featured, label: Feature on the homepage, type: boolean }
-      - { name: draft, label: "Draft (hide from the live site)", type: boolean }
+      - { name: featured, label: "Show on the home page (the first two are used)", type: boolean }
+      - { name: draft, label: "Hidden (draft: not shown on the live site)", type: boolean }
       - { name: order, label: Order, type: number }
 
   - name: services
