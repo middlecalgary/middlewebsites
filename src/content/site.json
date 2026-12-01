@@ -2,13 +2,12 @@
   "businessName": "Middle Websites",
   "location": "Calgary, Alberta",
   "email": "toby@middlewebsites.com",
-  "formEndpoint": "",
-  "analyticsToken": "",
+  "formEndpoint": "https://formspree.io/f/mgakjqpp",
+  "footerTagline": "Web design for small businesses · Calgary, AB",
   "cta": {
     "heading": "Let's talk about your website.",
     "lead": "Tell me about your business and I'll reply with a quote.",
     "buttonLabel": "Get a free quote",
     "emailPrefix": "Or email"
-  },
-  "footerTagline": "Web design for small businesses · Calgary, AB"
+  }
 }
