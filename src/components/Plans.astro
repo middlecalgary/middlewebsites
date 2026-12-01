@@ -1,0 +1,19 @@
+---
+import { getSorted } from '../lib/content';
+const plans = await getSorted('plans');
+---
+<div class="plans">
+  {plans.map(({ data: p }) => (
+    <article class:list={['plan', { 'plan-featured': p.featured }]}>
+      <p class="plan-label">{p.label}</p>
+      {p.prefix && <p class="prefix">{p.prefix}</p>}
+      <p class="price">
+        <span class="amt">{p.price}</span>
+        {p.priceNote && <span class="per">{p.priceNote}</span>}
+      </p>
+      <ul class="ticks">
+        {p.features.map((f: string) => <li>{f}</li>)}
+      </ul>
+    </article>
+  ))}
+</div>

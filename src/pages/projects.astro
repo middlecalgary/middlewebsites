@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import page from '../content/pages/projects.json';
+import { getProjects } from '../lib/content';
+
+const projects = await getProjects();
+---
+<Base title={page.seoTitle} description={page.seoDescription}>
+  <PageHero eyebrow={page.eyebrow} heading={page.heading} lead={projects.length ? page.lead : undefined} />
+
+  <section class="section section-white">
+    <div class="wrap">
+      {projects.length > 0 ? (
+        <div class="projects">
+          {projects.map((p) => <ProjectCard project={p} visitLabel={page.visitLabel} />)}
+        </div>
+      ) : (
+        <div class="empty">
+          <img src="/images/logo-mark.png" alt="" width="96" height="71" />
+          <h2>{page.emptyHeading}</h2>
+          <p>{page.emptyText}</p>
+          <a class="btn btn-dark btn-arrow" href="/contact/">Get a free quote</a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  {projects.length > 0 && <CtaBand />}
+</Base>

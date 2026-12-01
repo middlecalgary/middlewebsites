@@ -1,0 +1,53 @@
+{
+  "seoTitle": "Middle Websites | Web design for small businesses in Calgary, AB",
+  "seoDescription": "Middle Websites designs, builds and looks after simple, fast websites for small businesses in Calgary, AB. Phone-first, hosting handled, and a real person to talk to.",
+  "hero": {
+    "pill": "Web design for small businesses · Calgary, AB",
+    "headline": "A website for your business that *just works.*",
+    "lead": "Middle Websites designs, builds and looks after simple, fast websites, so customers can find you and call you without you having to become a web person.",
+    "primaryCta": "Get a free quote",
+    "secondaryCta": "See what's included",
+    "points": [
+      "Built phone-first",
+      "Hosting handled",
+      "A real person, local"
+    ],
+    "chips": [
+      "Found on Google",
+      "Tap to call",
+      "Hosting included"
+    ]
+  },
+  "services": {
+    "eyebrow": "Services",
+    "heading": "Everything a small business site needs, in one place.",
+    "linkLabel": "See all services"
+  },
+  "steps": {
+    "eyebrow": "How it works",
+    "heading": "Three steps, no jargon."
+  },
+  "work": {
+    "eyebrow": "Recent work",
+    "heading": "A site I've built",
+    "linkLabel": "See all projects"
+  },
+  "facts": [
+    {
+      "value": "1",
+      "label": "person, start to finish"
+    },
+    {
+      "value": "3",
+      "label": "simple steps to launch"
+    },
+    {
+      "value": "1",
+      "label": "monthly price"
+    },
+    {
+      "value": "0",
+      "label": "jargon"
+    }
+  ]
+}

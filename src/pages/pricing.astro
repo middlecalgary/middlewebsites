@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Plans from '../components/Plans.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import page from '../content/pages/pricing.json';
+---
+<Base title={page.seoTitle} description={page.seoDescription}>
+  <PageHero eyebrow={page.eyebrow} heading={page.heading} lead={page.lead} />
+
+  <section class="section section-white section-plans">
+    <div class="wrap"><Plans /></div>
+  </section>
+
+  <section class="section section-cream" id="faq">
+    <div class="wrap narrow">
+      <div class="section-head">
+        <p class="eyebrow">{page.faq.eyebrow}</p>
+        <h2>{page.faq.heading}</h2>
+      </div>
+      <Faq />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

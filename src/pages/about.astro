@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import * as about from '../content/about.md';
+
+const a = about.frontmatter;
+const Bio = about.Content;
+const tints = ['pink', 'peach', 'teal', 'pink'];
+---
+<Base title={a.seoTitle} description={a.seoDescription}>
+  <section class="page-hero">
+    <div class="wrap about-hero">
+      <div>
+        <p class="eyebrow">{a.eyebrow}</p>
+        <h1>{a.heading}</h1>
+        <p class="lead">{a.lead}</p>
+      </div>
+      <div class="about-art" aria-hidden={a.photo ? undefined : 'true'}>
+        {a.photo ? <img class="about-photo" src={a.photo} alt="Portrait" /> : <img src="/images/logo-mark.png" alt="" width="220" height="162" />}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="wrap narrow-left">
+      <h2>{a.bioHeading}</h2>
+      <div class="prose about-body"><Bio /></div>
+    </div>
+  </section>
+
+  <section class="section section-cream">
+    <div class="wrap">
+      <div class="section-head"><h2>{a.howHeading}</h2></div>
+      <div class="cards cards-4">
+        {a.how.map((h: { title: string; text: string }, i: number) => (
+          <article class={`card tint-${tints[i % tints.length]}`}>
+            <h3>{h.title}</h3>
+            <p>{h.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-navy section-tight">
+    <div class="wrap narrow-left">
+      <h2>{a.localHeading}</h2>
+      <p class="local-text">{a.localText}</p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

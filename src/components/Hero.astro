@@ -1,0 +1,61 @@
+---
+import page from '../content/pages/home.json';
+const { hero, facts } = page;
+// *words* in the headline become highlighted
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const headline = esc(hero.headline).replace(/\*(.+?)\*/g, '<span class="hl">$1</span>');
+---
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="pill">{hero.pill}</p>
+        <h1 set:html={headline} />
+        <p class="lead">{hero.lead}</p>
+        <div class="hero-actions">
+          <a class="btn btn-dark btn-arrow" href="/contact/">{hero.primaryCta}</a>
+          <a class="btn btn-outline" href="/services/">{hero.secondaryCta}</a>
+        </div>
+        <ul class="hero-points">
+          {hero.points.map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <span class="blob b-pink"></span><span class="blob b-teal"></span><span class="blob b-peach"></span>
+        <div class="browser">
+          <div class="browser-bar">
+            <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+            <span class="url">yourbusiness.com</span>
+          </div>
+          <div class="browser-body">
+            <div class="mock-nav">
+              <span class="bar bar-logo"></span>
+              <span class="mock-links"><span></span><span></span><span></span></span>
+            </div>
+            <div class="mock-hero">
+              <span class="bar bar-lg"></span>
+              <span class="bar bar-md"></span>
+              <span class="mock-btn"></span>
+            </div>
+            <div class="mock-cards"><span class="c1"></span><span class="c2"></span><span class="c3"></span></div>
+          </div>
+        </div>
+        <div class="phone">
+          <span class="phone-notch"></span>
+          <div class="ph-hero"><span class="bar"></span><span class="bar short"></span><span class="ph-call">Call now</span></div>
+          <div class="ph-rows"><span></span><span></span><span></span></div>
+        </div>
+        {hero.chips[0] && <div class="chip chip-1"><i class="cd cd-teal"></i>{hero.chips[0]}</div>}
+        {hero.chips[1] && <div class="chip chip-2"><i class="cd cd-peach"></i>{hero.chips[1]}</div>}
+        {hero.chips[2] && <div class="chip chip-3"><i class="cd cd-pink"></i>{hero.chips[2]}</div>}
+      </div>
+    </div>
+
+    <dl class="facts">
+      {facts.map((f) => (
+        <div class="fact"><dt>{f.value}</dt><dd>{f.label}</dd></div>
+      ))}
+    </dl>
+  </div>
+</section>

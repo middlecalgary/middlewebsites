@@ -1,0 +1,12 @@
+---
+import { getSorted } from '../lib/content';
+const items = await getSorted('faq');
+---
+<div class="faq">
+  {items.map(({ data, Content }) => (
+    <details>
+      <summary>{data.question}</summary>
+      <div class="prose"><Content /></div>
+    </details>
+  ))}
+</div>

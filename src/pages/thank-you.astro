@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import page from '../content/pages/thank-you.json';
+---
+<Base title={page.seoTitle} noindex>
+  <section class="section section-cream thanks">
+    <div class="wrap thanks-inner">
+      <img src="/images/logo-mark.png" alt="" width="110" height="81" />
+      <h1>{page.heading}</h1>
+      <p class="lead">{page.lead}</p>
+      <div class="next">
+        <h2>{page.nextTitle}</h2>
+        <ol>
+          {page.nextSteps.map((s) => <li>{s}</li>)}
+        </ol>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-dark" href="/">Back to the homepage</a>
+        <a class="btn btn-outline" href="/projects/">See my projects</a>
+      </div>
+    </div>
+  </section>
+</Base>

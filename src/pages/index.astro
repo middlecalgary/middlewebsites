@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Steps from '../components/Steps.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import page from '../content/pages/home.json';
+import projectsPage from '../content/pages/projects.json';
+import { getSorted, getProjects, anchorOf } from '../lib/content';
+
+const services = await getSorted('services');
+const projects = await getProjects();
+const featured = projects.find((p) => p.data.featured);
+---
+<Base title={page.seoTitle} description={page.seoDescription}>
+  <Hero />
+
+  <section class="section section-white" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">{page.services.eyebrow}</p>
+        <h2>{page.services.heading}</h2>
+      </div>
+      <div class="cards">
+        {services.map(({ id, data }, i) => (
+          <article class={`card tint-${data.tint}`}>
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{data.title}</h3>
+            <p>{data.summary}</p>
+            <a class="more" href={`/services/#${anchorOf(id)}`}>Learn more →</a>
+          </article>
+        ))}
+      </div>
+      <p class="section-link"><a class="btn btn-outline btn-arrow" href="/services/">{page.services.linkLabel}</a></p>
+    </div>
+  </section>
+
+  <Steps eyebrow={page.steps.eyebrow} heading={page.steps.heading} compact />
+
+  {featured && (
+    <section class="section section-cream" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">{page.work.eyebrow}</p>
+          <h2>{page.work.heading}</h2>
+        </div>
+        <div class="featured"><ProjectCard project={featured} visitLabel={projectsPage.visitLabel} /></div>
+        <p class="section-link"><a class="btn btn-outline" href="/projects/">{page.work.linkLabel}</a></p>
+      </div>
+    </section>
+  )}
+
+  <CtaBand />
+</Base>

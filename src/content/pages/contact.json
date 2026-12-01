@@ -1,0 +1,27 @@
+{
+  "seoTitle": "Get a quote | Middle Websites, Calgary web design",
+  "seoDescription": "Tell me about your business and I'll reply with a clear quote for your website. Based in Calgary, Alberta.",
+  "eyebrow": "Get a quote",
+  "heading": "Tell me about your business.",
+  "lead": "No pressure and no jargon. Fill in the form and I'll reply personally, usually within one business day, with a clear quote.",
+  "emailTitle": "Prefer email?",
+  "emailText": "Send me a message directly:",
+  "areaTitle": "Service area",
+  "areaText": "Based in Calgary, Alberta. I work with small businesses in Calgary and beyond: in person around the city, and by phone or video anywhere else.",
+  "businessTypes": [
+    "Trades or home services",
+    "Restaurant, café or food",
+    "Retail or shop",
+    "Health, beauty or wellness",
+    "Professional services",
+    "Non-profit or community group",
+    "Something else"
+  ],
+  "needOptions": [
+    "A new website",
+    "Refresh my existing website",
+    "Hosting and care for my site",
+    "Google Business Profile and local search",
+    "Not sure yet"
+  ]
+}

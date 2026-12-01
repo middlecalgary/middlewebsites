@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import site from '../content/site.json';
+import page from '../content/pages/contact.json';
+---
+<Base title={page.seoTitle} description={page.seoDescription}>
+  <PageHero eyebrow={page.eyebrow} heading={page.heading} lead={page.lead} />
+
+  <section class="section section-white section-form">
+    <div class="wrap quote-grid">
+      <aside class="quote-side">
+        <div class="side-card tint-peach">
+          <h3>{page.emailTitle}</h3>
+          <p>{page.emailText}</p>
+          <p><a class="email-link" href={`mailto:${site.email}`}>{site.email}</a></p>
+        </div>
+        <div class="side-card tint-teal">
+          <h3>{page.areaTitle}</h3>
+          <p>{page.areaText}</p>
+        </div>
+      </aside>
+      <QuoteForm />
+    </div>
+  </section>
+  <script>
+    import '../scripts/quote.js';
+  </script>
+</Base>

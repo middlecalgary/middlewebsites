@@ -1,0 +1,23 @@
+---
+import site from '../content/site.json';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-about">
+        <img src="/images/logo-full-light.png" alt="middle websites" width="150" height="28" />
+        <p>{site.footerTagline}</p>
+        <a class="footer-email" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/services/">Services</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/projects/">Projects</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Get a quote</a>
+      </nav>
+    </div>
+    <p class="footer-bottom">© {year} {site.businessName} · {site.location}</p>
+  </div>
+</footer>

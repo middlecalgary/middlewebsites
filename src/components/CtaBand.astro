@@ -1,0 +1,19 @@
+---
+import site from '../content/site.json';
+const c = site.cta;
+---
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="cta-card">
+      <img class="cta-mark" src="/images/logo-mark.png" alt="" width="260" height="191" aria-hidden="true" />
+      <div class="cta-copy">
+        <h2>{c.heading}</h2>
+        <p>{c.lead}</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-dark btn-arrow" href="/contact/">{c.buttonLabel}</a>
+        <p class="cta-email">{c.emailPrefix} <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+    </div>
+  </div>
+</section>
