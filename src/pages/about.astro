@@ -30,10 +30,10 @@ const tints = ['pink', 'peach', 'teal', 'pink'];
 
   <section class="section section-cream">
     <div class="wrap">
-      <div class="section-head"><h2>{a.howHeading}</h2></div>
+      <div class="section-head reveal"><h2>{a.howHeading}</h2></div>
       <div class="cards cards-4">
         {a.how.map((h: { title: string; text: string }, i: number) => (
-          <article class={`card tint-${tints[i % tints.length]}`}>
+          <article class={`card reveal tint-${tints[i % tints.length]}`}>
             <h3>{h.title}</h3>
             <p>{h.text}</p>
           </article>

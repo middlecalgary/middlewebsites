@@ -54,7 +54,7 @@ const headline = esc(hero.headline).replace(/\*(.+?)\*/g, '<span class="hl">$1</
 
     <dl class="facts">
       {facts.map((f) => (
-        <div class="fact"><dt>{f.value}</dt><dd>{f.label}</dd></div>
+        <div class="fact reveal"><dt>{f.value}</dt><dd>{f.label}</dd></div>
       ))}
     </dl>
   </div>

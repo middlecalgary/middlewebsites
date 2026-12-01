@@ -19,7 +19,7 @@ const services = await getSorted('services');
           <h2>{data.title}</h2>
           <div class="prose service-text"><Content /></div>
         </div>
-        <div class={`include tint-${data.tint}`}>
+        <div class={`include reveal tint-${data.tint}`}>
           <h3>{page.included}</h3>
           <ul class="ticks">
             {data.points.map((p: string) => <li>{p}</li>)}

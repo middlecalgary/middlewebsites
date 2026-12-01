@@ -507,3 +507,36 @@ textarea { resize: vertical; }
 .plan .ticks li:hover::before { transform: scale(1.25); }
 .promise-icon { animation: ring 2.6s ease-out 1.4s infinite; }
 @media (max-width: 1020px) { .plans, .promise { max-width: 520px; } }
+
+/* ================= Gentle motion for boxes ================= */
+.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .8s cubic-bezier(.2, .8, .2, 1); }
+.js .reveal.in { opacity: 1; transform: none; }
+.cards > .reveal:nth-child(2), .steps > .reveal:nth-child(2), .projects > .reveal:nth-child(2), .featured > .reveal:nth-child(2), .facts > .reveal:nth-child(2), .quote-side > .reveal:nth-child(2) { transition-delay: .1s; }
+.cards > .reveal:nth-child(3), .steps > .reveal:nth-child(3), .projects > .reveal:nth-child(3), .facts > .reveal:nth-child(3) { transition-delay: .2s; }
+.cards > .reveal:nth-child(4), .projects > .reveal:nth-child(4), .facts > .reveal:nth-child(4) { transition-delay: .3s; }
+
+/* hover life for boxes that were static */
+.card::before, .include::before, .side-card::before { transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.card:hover::before, .include:hover::before, .side-card:hover::before { transform: scale(1.3) translate(-6px, 6px); }
+.steps li { transition: transform .3s cubic-bezier(.2, .8, .2, 1), background .3s, border-color .3s; }
+.steps li:hover { transform: translateY(-6px); background: rgba(255, 255, 255, .09); border-color: rgba(255, 255, 255, .28); }
+.step-n { transition: transform .35s cubic-bezier(.3, 1.5, .5, 1); transform-origin: left center; }
+.steps li:hover .step-n { transform: scale(1.1); }
+.include, .side-card { transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s; }
+.include:hover, .side-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-sm); }
+.faq details:hover { border-color: var(--navy); transform: translateX(4px); }
+.faq details { transition: box-shadow .2s, border-color .2s, transform .25s; }
+.faq summary::after { transition: transform .3s, background .2s; }
+.faq details:hover summary::after { transform: translateY(-50%) rotate(90deg); }
+.fact dt { transition: transform .3s cubic-bezier(.3, 1.5, .5, 1); transform-origin: left bottom; }
+.fact:hover dt { transform: scale(1.12); }
+.form:focus-within { border-color: var(--teal); box-shadow: 0 0 0 5px var(--teal-soft); }
+.form { transition: border-color .25s, box-shadow .25s; }
+.next { transition: transform .3s; }
+.next:hover { transform: translateY(-4px); }
+
+/* quiet ambient movement on the quote card */
+.cta-card { background-size: 200% 200%; animation: gradshift 14s ease-in-out infinite; }
+.cta-mark { animation: drift 9s ease-in-out infinite; }
+@keyframes gradshift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes drift { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(10px) rotate(-3deg); } }

@@ -3,7 +3,7 @@ const { project } = Astro.props;
 const p = project.data;
 const host = p.url ? new URL(p.url).hostname.replace(/^www\./, '') : '';
 ---
-<article class="project">
+<article class="project reveal">
   <div class="shot">
     {p.draft && <span class="badge-example">Hidden draft</span>}
     {p.image ? (

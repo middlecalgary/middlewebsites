@@ -41,6 +41,26 @@ const ld = {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
 
+    <script is:inline>
+      // Gentle fade-up for boxes as they scroll into view. Content stays visible if anything goes wrong.
+      (function () {
+        var d = document.documentElement;
+        if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        d.classList.add('js');
+        document.addEventListener('DOMContentLoaded', function () {
+          try {
+            var io = new IntersectionObserver(function (entries) {
+              entries.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                var el = e.target; io.unobserve(el); el.classList.add('in');
+                setTimeout(function () { el.classList.remove('reveal', 'in'); }, 1100);
+              });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+          } catch (err) { d.classList.remove('js'); }
+        });
+      })();
+    </script>
     {!noindex && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
     {site.analyticsToken && (
       <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.analyticsToken })}></script>

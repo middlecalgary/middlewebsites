@@ -16,13 +16,13 @@ const featured = portfolio.filter((p) => p.data.featured).slice(0, 2);
 
   <section class="section section-white" id="services">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="eyebrow">{page.services.eyebrow}</p>
         <h2>{page.services.heading}</h2>
       </div>
       <div class="cards">
         {services.map(({ id, data }, i) => (
-          <article class={`card tint-${data.tint}`}>
+          <article class={`card reveal tint-${data.tint}`}>
             <span class="num">{String(i + 1).padStart(2, '0')}</span>
             <h3>{data.title}</h3>
             <p>{data.summary}</p>
@@ -39,7 +39,7 @@ const featured = portfolio.filter((p) => p.data.featured).slice(0, 2);
   {featured.length > 0 && (
     <section class="section section-cream" id="work">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head reveal">
           <p class="eyebrow">{page.work.eyebrow}</p>
           <h2>{page.work.heading}</h2>
         </div>

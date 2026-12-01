@@ -5,13 +5,13 @@ const items = await getSorted('steps');
 ---
 <section class:list={['section', 'section-navy', { 'section-tight': compact }]} id="how">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <p class="eyebrow">{eyebrow}</p>
       <h2>{heading}</h2>
     </div>
     <ol class="steps">
       {items.map(({ data, Content }, i) => (
-        <li>
+        <li class="reveal">
           <span class="step-n">{String(i + 1).padStart(2, '0')}</span>
           <h3>{data.title}</h3>
           <div class="prose"><Content /></div>

@@ -2,7 +2,7 @@
 import site from '../content/site.json';
 import page from '../content/pages/contact.json';
 ---
-<form class="form" id="quote-form" method="POST" action={site.formEndpoint || undefined} data-endpoint={site.formEndpoint} data-email={site.email}>
+<form class="form reveal" id="quote-form" method="POST" action={site.formEndpoint || undefined} data-endpoint={site.formEndpoint} data-email={site.email}>
   <input type="hidden" name="_subject" value="New quote request from middlewebsites.com" />
   <div class="field-row">
     <div class="field">
