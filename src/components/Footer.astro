@@ -18,6 +18,6 @@ const year = new Date().getFullYear();
         <a href="/contact/">Get a quote</a>
       </nav>
     </div>
-    <p class="footer-bottom">© {year} {site.businessName} · {site.location}</p>
+    <p class="footer-bottom">© {year} {site.businessName} · {site.location}{site.gaMeasurementId && ' · This site uses Google Analytics for anonymous visit statistics.'}</p>
   </div>
 </footer>

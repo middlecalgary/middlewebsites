@@ -20,6 +20,10 @@ content:
         label: Quote form service URL
         type: string
         description: "Paste your Formspree form URL here (https://formspree.io/f/xxxx). Leave empty and the form will open the visitor's email app instead."
+      - name: gaMeasurementId
+        label: Google Analytics measurement ID
+        type: string
+        description: "Starts with G- (Google Analytics → Admin → Data streams). Leave empty to turn Google Analytics off."
       - name: analyticsToken
         label: Cloudflare Web Analytics token
         type: string
