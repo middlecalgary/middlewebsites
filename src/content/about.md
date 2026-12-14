@@ -10,7 +10,7 @@ how:
   - title: Plain talk
     text: No jargon. If I use a word you don't know, ask and I'll explain.
   - title: You see it first
-    text: A real, clickable draft before anything goes live, and changes until you're happy.
+    text: You’ll preview the homepage first and review the finished site before it goes live.
   - title: One person, start to finish
     text: The same person answers your emails, builds your site and looks after it.
   - title: Prices agreed up front

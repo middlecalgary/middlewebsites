@@ -13,4 +13,4 @@ order: 1
 ---
 Your site is designed around what your customers actually ask: what you do, where you are and how to reach you. I write the words with you, lay it out so it works on a phone first, and test it before it goes live.
 
-You see a real, clickable draft early, so you're never guessing what you'll get.
+You’ll preview the homepage first and review the finished site before it goes live.
